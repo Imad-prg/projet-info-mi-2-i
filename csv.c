@@ -99,3 +99,42 @@ int calculerAge(const Ligne* ligne) {
     }
     return age;
 }
+
+// met une lettre minuscule en majuscule (les autres caractères ne changent pas)
+char enMajuscule(char c) {
+    if (c >= 'a' && c <= 'z') {
+        return c - 'a' + 'A';
+    }
+    return c;
+}
+
+// renvoie 1 si texte commence par debut (sans regarder les majuscules / minuscules), 0 sinon
+// ex : commencePar("year_data", "YEAR") renvoie 1
+int commencePar(const char* texte, const char* debut) {
+    int i = 0;
+    while (debut[i] != '\0') {
+        // texte trop court, ou une lettre différente
+        if (texte[i] == '\0' || enMajuscule(texte[i]) != enMajuscule(debut[i])) {
+            return 0;
+        }
+        i++;
+    }
+    return 1;
+}
+
+// renvoie 1 si le nom du fichier finit par .csv (ou .CSV), 0 sinon
+int estFichierCsv(const char* nomFichier) {
+    int longueur = strlen(nomFichier);
+
+    // il faut au moins un caractère avant ".csv"
+    if (longueur < 5) {
+        return 0;
+    }
+    if (nomFichier[longueur - 4] == '.'
+        && enMajuscule(nomFichier[longueur - 3]) == 'C'
+        && enMajuscule(nomFichier[longueur - 2]) == 'S'
+        && enMajuscule(nomFichier[longueur - 1]) == 'V') {
+        return 1;
+    }
+    return 0;
+}

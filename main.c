@@ -23,27 +23,36 @@ int main(int argc, char* argv[]) {
     traitement = argv[1];
     fichier = argv[2];
 
+    // ── VÉRIFICATION : le fichier doit finir par .csv ────────────────
+    if (estFichierCsv(fichier) == 0) {
+        afficherUsage(argv[0]);
+        erreurFatale("le fichier de données doit être un fichier .csv");
+    }
+
     afficherTitre("CRASH TECH - Accidents de la route en France");
 
+    // on regarde seulement le début du mot : YEAR, AGE ou CRASH
+    // (majuscules ou minuscules, la suite n'est pas vérifiée)
+
     // ── OPTION 1 : STATISTIQUES PAR ANNÉE (tableau) ──────────────────
-    if (strcmp(traitement, "YEAR_DATA") == 0) {
+    if (commencePar(traitement, "YEAR") == 1) {
         menuYearData(fichier);
     }
 
     // ── OPTION 2 : PYRAMIDE DES ÂGES (liste chaînée) ─────────────────
-    else if (strcmp(traitement, "AGE_DATA") == 0) {
+    else if (commencePar(traitement, "AGE") == 1) {
         menuAgeData(fichier);
     }
 
     // ── OPTION 3 : RECHERCHE D'UN ACCIDENT (AVL) ─────────────────────
-    else if (strcmp(traitement, "CRASH_DATA") == 0) {
+    else if (commencePar(traitement, "CRASH") == 1) {
         menuCrashData(fichier);
     }
 
     // ── TRAITEMENT INCONNU ───────────────────────────────────────────
     else {
         afficherUsage(argv[0]);
-        erreurFatale("traitement inconnu (YEAR_DATA, AGE_DATA ou CRASH_DATA).");
+        erreurFatale("traitement inconnu (il doit commencer par YEAR, AGE ou CRASH).");
     }
 
     return 0;

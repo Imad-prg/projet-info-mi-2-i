@@ -27,5 +27,8 @@ int codeValide(int code);
 FILE* ouvrirCSV(const char* nomFichier);
 int lireLigne(FILE* fichier, Ligne* ligne, long* numLigne);
 int calculerAge(const Ligne* ligne);
+char enMajuscule(char c);
+int commencePar(const char* texte, const char* debut);
+int estFichierCsv(const char* nomFichier);
 
 #endif

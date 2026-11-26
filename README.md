@@ -38,6 +38,8 @@ Pour lancer le programme, tapez la commande suivante en indiquant le traitement 
 - `AGE_DATA` : affiche une pyramide des âges, par genre ou par type de personne (conducteur, passager, piéton), avec des filtres.
 - `CRASH_DATA` : recherche un accident par son année et son identifiant et affiche ses véhicules et ses victimes.
 
+Le programme reconnaît le traitement par son début : il doit commencer par `YEAR`, `AGE` ou `CRASH`, en majuscules ou en minuscules (`YEAR_DATA`, `year`, `Age_Data`...). Le fichier peut avoir n'importe quel nom, mais il doit finir par `.csv`.
+
 Dans chaque menu, tapez `0` pour quitter.
 
 ## Nettoyage
