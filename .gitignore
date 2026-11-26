@@ -1,7 +1,0 @@
-# fichiers générés par la compilation
-*.o
-crashTech
-crashTech.exe
-
-# fichier de données (trop lourd pour GitHub)
-*.csv
