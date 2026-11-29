@@ -15,7 +15,7 @@ void erreurLigne(long numLigne, const char* message) {
     exit(EXIT_FAILURE);
 }
 
-// renvoie 1 si la valeur est correcte (entre -1 et 127), 0 sinon
+// renvoie 1 si la valeur est correcte , 0 sinon
 int codeValide(int code) {
     if (code >= -1 && code <= 127) {
         return 1;
@@ -48,18 +48,18 @@ FILE* ouvrirCSV(const char* nomFichier) {
 // lit une ligne et la range dans la structure Ligne
 // renvoie 0 quand on arrive à la fin du fichier
 int lireLigne(FILE* fichier, Ligne* ligne, long* numLigne) {
-    char texteLigne[TAILLE_LIGNE];   // la ligne lue dans le fichier, sous forme de texte
-    int nbValeursLues;               // combien de nombres sscanf a réussi à lire (il en faut 9)
+    char texteLigne[TAILLE_LIGNE];   
+    int nbValeursLues;               
 
     while (fgets(texteLigne, TAILLE_LIGNE, fichier) != NULL) {
         *numLigne = *numLigne + 1;
 
-        // ligne vide : on passe à la suivante
+        // ligne vide  
         if (texteLigne[0] == '\n' || texteLigne[0] == '\r' || texteLigne[0] == '\0') {
             continue;
         }
 
-        // on découpe le texte en 9 nombres séparés par des ';'
+        // on découpe le texte en 9 nombres séparés 
         nbValeursLues = sscanf(texteLigne, "%d;%ld;%d;%d;%d;%d;%d;%d;%d",
                                &ligne->annee, &ligne->idAccident, &ligne->idVehicule,
                                &ligne->place, &ligne->typeUsager, &ligne->gravite,
@@ -91,7 +91,7 @@ int lireLigne(FILE* fichier, Ligne* ligne, long* numLigne) {
     return 0;
 }
 
-// âge = année de l'accident - année de naissance (-1 si pas cohérent)
+
 int calculerAge(const Ligne* ligne) {
     int age = ligne->annee - ligne->anneeNaissance;
     if (age < 0 || age > AGE_MAX) {
@@ -100,7 +100,7 @@ int calculerAge(const Ligne* ligne) {
     return age;
 }
 
-// met une lettre minuscule en majuscule (les autres caractères ne changent pas)
+
 char enMajuscule(char c) {
     if (c >= 'a' && c <= 'z') {
         return c - 'a' + 'A';
@@ -108,8 +108,7 @@ char enMajuscule(char c) {
     return c;
 }
 
-// renvoie 1 si texte commence par debut (sans regarder les majuscules / minuscules), 0 sinon
-// ex : commencePar("year_data", "YEAR") renvoie 1
+// renvoie 1 si texte commence par debut , 0 sinon
 int commencePar(const char* texte, const char* debut) {
     int i = 0;
     while (debut[i] != '\0') {
@@ -122,7 +121,7 @@ int commencePar(const char* texte, const char* debut) {
     return 1;
 }
 
-// renvoie 1 si le nom du fichier finit par .csv (ou .CSV), 0 sinon
+// renvoie 1 si le nom du fichier finit par .csv , 0 sinon
 int estFichierCsv(const char* nomFichier) {
     int longueur = strlen(nomFichier);
 

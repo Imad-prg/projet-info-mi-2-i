@@ -16,7 +16,7 @@ ChainonAge* creerChainonAge(int age) {
     return c;
 }
 
-// ajoute une personne dans la liste des âges (la liste reste triée)
+// ajoute une personne dans la liste des âges 
 ChainonAge* ajouterPersonne(ChainonAge* liste, int age, int type, int genre) {
     ChainonAge* p;
     ChainonAge* cible;
@@ -53,7 +53,7 @@ ChainonAge* ajouterPersonne(ChainonAge* liste, int age, int type, int genre) {
     return liste;
 }
 
-// nombre de personnes d'un âge selon le type et le genre (TOUS = pas de filtre)
+// nombre de personnes d'un âge selon le type et le genre 
 unsigned int compter(const ChainonAge* c, int type, int genre) {
     unsigned int total = 0;
     int t, g;

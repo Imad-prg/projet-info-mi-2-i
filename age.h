@@ -4,12 +4,11 @@
 #include <stdlib.h>
 #include "csv.h"
 
-#define NB_TYPES 4    // 0 inconnu, 1 conducteur, 2 passager, 3 piéton
-#define NB_GENRES 3   // 0 non relevé, 1 homme, 2 femme
-#define TOUS -1       // pas de filtre
+#define NB_TYPES 4    
+#define NB_GENRES 3   
+#define TOUS -1       
 
-// liste chaînée des âges : un chaînon = un âge
-// compteurs[type][genre] = nombre de personnes de cet âge
+// liste chaînée des âges 
 typedef struct ChainonAge {
     struct ChainonAge* suivant;
     unsigned int compteurs[NB_TYPES][NB_GENRES];

@@ -1,6 +1,6 @@
 #include "age_data.h"
 
-// lecture du fichier pour AGE_DATA : chaque personne est ajoutée dans la liste des âges
+// lecture du fichier pour AGE_DATA 
 ChainonAge* lireDonneesAge(const char* nomFichier, unsigned long* ignorees) {
     FILE* fichier;
     Ligne ligne;

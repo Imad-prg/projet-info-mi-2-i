@@ -1,6 +1,6 @@
 #include "avl.h"
 
-// clé = année + id de l'accident (ex : 200500000001)
+// clé 
 long long construireCle(int annee, long idAccident) {
     return (long long)annee * 100000000 + idAccident;
 }
@@ -18,7 +18,7 @@ Arbre* creerArbre(long long cle) {
     return noeud;
 }
 
-// recherche d'un accident dans l'AVL (comme dans un ABR)
+// recherche d'un accident dans l'AVL 
 Arbre* rechercheAVL(Arbre* a, long long cle) {
     if (a == NULL) {
         return NULL;
@@ -31,7 +31,7 @@ Arbre* rechercheAVL(Arbre* a, long long cle) {
     }
 }
 
-// rotation gauche (cours AVL)
+// rotation gauche 
 Arbre* rotationGauche(Arbre* a) {
     Arbre* pivot;
     int equilibreA, equilibrePivot, nouveau;
@@ -63,7 +63,7 @@ Arbre* rotationGauche(Arbre* a) {
     return pivot;
 }
 
-// rotation droite (cours AVL)
+// rotation droite 
 Arbre* rotationDroite(Arbre* a) {
     Arbre* pivot;
     int equilibreA, equilibrePivot, nouveau;
@@ -82,7 +82,7 @@ Arbre* rotationDroite(Arbre* a) {
         a->equilibre = equilibreA + 1;
     }
 
-    // équilibre du pivot = le plus grand des 3
+    // équilibre du pivot 
     nouveau = equilibreA + 2;
     if (equilibreA + equilibrePivot + 2 > nouveau) {
         nouveau = equilibreA + equilibrePivot + 2;

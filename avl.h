@@ -10,7 +10,7 @@ typedef struct Arbre {
     Vehicule* vehicules;
     struct Arbre* fg;
     struct Arbre* fd;
-    signed char equilibre;   // hauteur droite - hauteur gauche
+    signed char equilibre;   
 } Arbre;
 
 long long construireCle(int annee, long idAccident);

@@ -10,7 +10,7 @@
 #define NB_ANNEES (ANNEE_MAX - ANNEE_MIN + 1)
 #define NB_GRAVITES 5
 
-// stats d'une année (une case du tableau)
+// stats d'une année 
 typedef struct {
     unsigned int nbAccidents;
     unsigned int nbVictimes;

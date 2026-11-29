@@ -12,7 +12,7 @@ Vehicule* creerVehicule(int id, int trajet) {
     return v;
 }
 
-// cherche un véhicule avec son id (NULL si pas trouvé)
+// cherche un véhicule avec son id 
 Vehicule* rechercherVehicule(Vehicule* liste, int id) {
     while (liste != NULL) {
         if (liste->id == id) {
