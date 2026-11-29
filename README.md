@@ -1,6 +1,6 @@
 # CY Crash Tech - Projet en C
 
-Ce projet est un programme écrit en langage C qui permet d'observer des statistiques sur les accidents de la route survenus en France entre 2005 et 2024, à partir d'un fichier de données `.csv` (statistiques par année, pyramide des âges et recherche d'un accident).
+Ce projet est un programme écrit en langage C qui permet d'observer des statistiques sur les accidents de la route survenus en France entre 2005 et 2024, à partir d'un fichier de données `.csv` (statistiques par année, pyramide des âges et recherche d'un accident)
 
 ## Compilation
 
