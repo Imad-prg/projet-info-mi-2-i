@@ -1,5 +1,4 @@
 /* -----------------------------------------------
-   main.c  -  Point d'entrée du programme
    Lancement : ./crashTech <TRAITEMENT> <fichier.csv>
    ----------------------------------------------- */
 
@@ -9,7 +8,7 @@
 #include "affichage.h"
 
 // argc = nombre d'arguments, argv = les arguments
-// ex : ./crashTech YEAR_DATA data.csv  ->  argc = 3
+
 int main(int argc, char* argv[]) {
     char* traitement;
     char* fichier;

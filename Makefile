@@ -1,6 +1,3 @@
-
-# Makefile du projet CrashTech
-
 all: crashTech
 
 crashTech: main.o affichage.o csv.o year_data.o age_data.o crash_data.o avl.o victime.o vehicule.o age.o

@@ -18,7 +18,7 @@ void afficherTitre(const char* titre);
 void afficherBarre(int longueur, const char* couleur);
 void afficherEspaces(int nombre);
 void afficherAge(int age);
-void viderBuffer(void);
+void viderBuffer();
 int lireEntier(const char* invite, int min, int max);
 const char* libelleGravite(int gravite);
 const char* libelleGenre(int genre);
@@ -40,8 +40,8 @@ void afficherPyramideGenre(const ChainonAge* liste, int type, int genre);
 void afficherLignesType(const ChainonAge* c, const int afficherT[], int genre,
                         unsigned int total, unsigned int maximum);
 void afficherRepartitionType(const ChainonAge* liste, int type, int genre);
-int choisirType(void);
-int choisirGenre(void);
+int choisirType();
+int choisirGenre();
 void menuAgeData(const char* nomFichier);
 
 // CRASH_DATA

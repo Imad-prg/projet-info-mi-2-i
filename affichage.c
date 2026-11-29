@@ -1,6 +1,6 @@
 #include "affichage.h"
 
-// ── OUTILS D'AFFICHAGE ──────────────────────────────────────────────
+// ── OUTILS D'AFFICHAGE 
 
 void afficherUsage(const char* nomProgramme) {
     printf("Utilisation : %s <TRAITEMENT> <fichier.csv>\n", nomProgramme);
@@ -32,7 +32,7 @@ void afficherEspaces(int nombre) {
     }
 }
 
-// affiche l'âge sur 3 caractères (avec des espaces devant) pour que la pyramide reste alignée
+// affiche l'âge sur 3 caractères pour que la pyramide reste alignée
 void afficherAge(int age) {
     if (age < 10) {
         printf("  ");
@@ -42,8 +42,7 @@ void afficherAge(int age) {
     printf("%d", age);
 }
 
-// vide le buffer pour éviter les boucles infinies avec scanf
-void viderBuffer(void) {
+void viderBuffer() {
     int c;
     c = getchar();
     while (c != '\n' && c != EOF) {
@@ -51,7 +50,6 @@ void viderBuffer(void) {
     }
 }
 
-// demande un nombre entre min et max, on redemande tant que c'est pas bon
 int lireEntier(const char* invite, int min, int max) {
     int valeur;
     int resultat;
@@ -60,7 +58,6 @@ int lireEntier(const char* invite, int min, int max) {
         printf("%s", invite);
         resultat = scanf("%d", &valeur);
 
-        // plus rien à lire (fin de l'entrée) : on quitte
         if (resultat == EOF) {
             printf("\n");
             return min;
@@ -116,9 +113,9 @@ const char* libelleTrajet(int trajet) {
     }
 }
 
-// ── YEAR_DATA ───────────────────────────────────────────────────────
+// YEAR_DATA 
 
-// affiche une ligne (nombre + pourcentage)
+// affiche une ligne 
 void afficherLigneGravite(const char* libelle, unsigned int nombre,
                           unsigned int total, const char* couleur) {
     double pourcentage = 0.0;
@@ -154,7 +151,7 @@ void afficherAnnee(const StatAnnee stats[], int annee) {
     }
 }
 
-// menu YEAR_DATA : lecture du fichier puis on demande l'année en boucle
+// menu YEAR_DATA 
 void menuYearData(const char* nomFichier) {
     StatAnnee stats[NB_ANNEES];
     unsigned long ignorees;
@@ -188,9 +185,8 @@ void menuYearData(const char* nomFichier) {
     printf("Au revoir !\n");
 }
 
-// ── AGE_DATA ────────────────────────────────────────────────────────
+//  AGE_DATA 
 
-// taille de la barre : règle de trois avec le maximum
 int longueurBarre(unsigned int nombre, unsigned int maximum) {
     int longueur;
     if (nombre == 0 || maximum == 0) {
@@ -210,8 +206,7 @@ double pourcent(unsigned int nombre, unsigned int total) {
     return 100.0 * nombre / total;
 }
 
-// affiche une ligne de la pyramide (hommes à gauche, femmes à droite)
-// récursif pour avoir les plus vieux en haut
+// affiche une ligne de la pyramide 
 void afficherLignesGenre(const ChainonAge* c, int type, int afficherH, int afficherF,
                          unsigned int total, unsigned int maximum) {
     unsigned int h, f;
@@ -255,7 +250,6 @@ void afficherPyramideGenre(const ChainonAge* liste, int type, int genre) {
     int afficherH = 0;
     int afficherF = 0;
 
-    // quels genres on affiche
     if (genre == TOUS || genre == 1) {
         afficherH = 1;
     }
@@ -263,7 +257,7 @@ void afficherPyramideGenre(const ChainonAge* liste, int type, int genre) {
         afficherF = 1;
     }
 
-    // total et maximum (le maximum sert pour la taille des barres)
+    // total et maximum ( maximum sert pour la taille des barres)
     for (c = liste; c != NULL; c = c->suivant) {
         h = 0;
         f = 0;
@@ -303,7 +297,7 @@ void afficherPyramideGenre(const ChainonAge* liste, int type, int genre) {
     printf("ÂGE\n");
 }
 
-// affiche une ligne par âge avec les 3 types de personnes (récursif aussi)
+// affiche une ligne par âge avec les 3 types de personnes 
 void afficherLignesType(const ChainonAge* c, const int afficherT[], int genre,
                         unsigned int total, unsigned int maximum) {
     const char* couleurs[NB_TYPES] = {RESET, CYAN, JAUNE, VERT};
@@ -354,7 +348,7 @@ void afficherRepartitionType(const ChainonAge* liste, int type, int genre) {
     unsigned int total = 0, maximum = 0, somme;
     int t;
 
-    // quels types on affiche (case 0 = type inconnu, jamais affiché)
+    // quels types on affiche 
     afficherT[0] = 0;
     for (t = 1; t < NB_TYPES; t++) {
         if (type == TOUS || type == t) {
@@ -364,7 +358,7 @@ void afficherRepartitionType(const ChainonAge* liste, int type, int genre) {
         }
     }
 
-    // total et maximum (le maximum sert pour la taille des barres)
+    // total et maximum 
     for (c = liste; c != NULL; c = c->suivant) {
         somme = 0;
         for (t = 1; t < NB_TYPES; t++) {
@@ -405,8 +399,8 @@ void afficherRepartitionType(const ChainonAge* liste, int type, int genre) {
     afficherLignesType(liste, afficherT, genre, total, maximum);
 }
 
-// sous-menu : filtre sur le type de personne
-int choisirType(void) {
+// sous-menu :  type de personne
+int choisirType() {
     int choix;
     printf("\n  Type de personne :\n");
     printf("    0. Tous\n    1. Conducteurs\n    2. Passagers\n    3. Piétons\n");
@@ -417,8 +411,8 @@ int choisirType(void) {
     return choix;
 }
 
-// sous-menu : filtre sur le genre
-int choisirGenre(void) {
+// sous-menu : le genre
+int choisirGenre() {
     int choix;
     printf("\n  Genre :\n");
     printf("    0. Tous\n    1. Hommes\n    2. Femmes\n");
@@ -429,7 +423,7 @@ int choisirGenre(void) {
     return choix;
 }
 
-// menu AGE_DATA : lecture du fichier puis choix de la vue et des filtres en boucle
+// menu AGE_DATA 
 void menuAgeData(const char* nomFichier) {
     ChainonAge* liste;
     unsigned long ignorees;
@@ -464,7 +458,7 @@ void menuAgeData(const char* nomFichier) {
     printf("Au revoir !\n");
 }
 
-// ── CRASH_DATA ──────────────────────────────────────────────────────
+//  CRASH_DATA 
 
 // affiche les victimes d'un véhicule
 void afficherVictimes(Victime* liste) {
@@ -513,7 +507,7 @@ void afficherAccident(const Arbre* accident, int annee, int id) {
     }
 }
 
-// menu CRASH_DATA : lecture du fichier puis recherche des accidents en boucle
+// menu CRASH_DATA 
 void menuCrashData(const char* nomFichier) {
     Arbre* avl;
     Arbre* trouve;

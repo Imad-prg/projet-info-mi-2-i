@@ -8,7 +8,7 @@
 
 #define TAILLE_LIGNE 256
 
-// une ligne du fichier (une ligne = une personne)
+// une ligne du fichier 
 typedef struct {
     int annee;
     long idAccident;
