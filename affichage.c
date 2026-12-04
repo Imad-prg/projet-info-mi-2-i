@@ -1,6 +1,6 @@
 #include "affichage.h"
 
-// ── OUTILS D'AFFICHAGE 
+// OUTILS D'AFFICHAGE 
 
 void afficherUsage(const char* nomProgramme) {
     printf("Utilisation : %s <TRAITEMENT> <fichier.csv>\n", nomProgramme);
