@@ -10,7 +10,8 @@
 #include "crash_data.h"
 
 #define BLOC "#"
-#define LARGEUR 30
+#define LARGEUR 25        // longueur max d'une barre de la pyramide (hommes ou femmes)
+#define LARGEUR_TYPE 40   // longueur max d'une barre de la répartition par type
 
 // outils d'affichage
 void afficherUsage(const char* nomProgramme);
@@ -34,6 +35,7 @@ void menuYearData(const char* nomFichier);
 // AGE_DATA
 int longueurBarre(unsigned int nombre, unsigned int maximum);
 double pourcent(unsigned int nombre, unsigned int total);
+void afficherPourcent(double pourcentage);
 void afficherLignesGenre(const ChainonAge* c, int type, int afficherH, int afficherF,
                          unsigned int total, unsigned int maximum);
 void afficherPyramideGenre(const ChainonAge* liste, int type, int genre);

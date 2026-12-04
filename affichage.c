@@ -206,7 +206,15 @@ double pourcent(unsigned int nombre, unsigned int total) {
     return 100.0 * nombre / total;
 }
 
-// affiche une ligne de la pyramide 
+// affiche un pourcentage sur 6 caractères (ex : " 2.14%") pour que les colonnes restent alignées
+void afficherPourcent(double pourcentage) {
+    if (pourcentage < 10) {
+        printf(" ");
+    }
+    printf("%.2f%%", pourcentage);
+}
+
+// affiche une ligne de la pyramide
 void afficherLignesGenre(const ChainonAge* c, int type, int afficherH, int afficherF,
                          unsigned int total, unsigned int maximum) {
     unsigned int h, f;
@@ -231,16 +239,43 @@ void afficherLignesGenre(const ChainonAge* c, int type, int afficherH, int affic
     lh = longueurBarre(h, maximum);
     lf = longueurBarre(f, maximum);
 
-    printf("  ");
-    afficherEspaces(LARGEUR - lh);
-    afficherBarre(lh, BLEU);
-    printf(" ");
-    afficherAge(c->age);
-    printf(" ");
-    afficherBarre(lf, MAGENTA);
-    afficherEspaces(LARGEUR - lf);
-    printf("  " BLEU "H %.2f %%" RESET "   " MAGENTA "F %.2f %%" RESET "\n",
-           pourcent(h, total), pourcent(f, total));
+    if (afficherH == 1 && afficherF == 1) {
+        // les deux genres : vraie pyramide, hommes à gauche et femmes à droite
+        printf("  ");
+        afficherEspaces(LARGEUR - lh);
+        afficherBarre(lh, BLEU);
+        printf(" ");
+        afficherAge(c->age);
+        printf(" ");
+        afficherBarre(lf, MAGENTA);
+        afficherEspaces(LARGEUR - lf);
+    } else if (afficherH == 1) {
+        // seulement les hommes : une seule barre après l'âge
+        printf("  ");
+        afficherAge(c->age);
+        printf(" | ");
+        afficherBarre(lh, BLEU);
+        afficherEspaces(LARGEUR - lh);
+    } else {
+        // seulement les femmes : une seule barre après l'âge
+        printf("  ");
+        afficherAge(c->age);
+        printf(" | ");
+        afficherBarre(lf, MAGENTA);
+        afficherEspaces(LARGEUR - lf);
+    }
+    // on affiche seulement le pourcentage des genres choisis
+    if (afficherH == 1) {
+        printf("  " BLEU "H ");
+        afficherPourcent(pourcent(h, total));
+        printf(RESET);
+    }
+    if (afficherF == 1) {
+        printf("  " MAGENTA "F ");
+        afficherPourcent(pourcent(f, total));
+        printf(RESET);
+    }
+    printf("\n");
 }
 
 // pyramide des âges par genre
@@ -288,13 +323,23 @@ void afficherPyramideGenre(const ChainonAge* liste, int type, int genre) {
         return;
     }
     printf("  Pourcentages calculés sur le total affiché.\n\n");
-    printf("  " BLEU "HOMMES" RESET);
-    afficherEspaces(LARGEUR - 1);
-    printf(MAGENTA "FEMMES" RESET "\n");
-
-    afficherLignesGenre(liste, type, afficherH, afficherF, total, maximum);
-    afficherEspaces(LARGEUR + 3);
-    printf("ÂGE\n");
+    if (afficherH == 1 && afficherF == 1) {
+        // les deux genres : titres de chaque côté, et "ÂGE" sous la colonne du milieu
+        printf("  " BLEU "HOMMES" RESET);
+        afficherEspaces(LARGEUR - 1);
+        printf(MAGENTA "FEMMES" RESET "\n");
+        afficherLignesGenre(liste, type, afficherH, afficherF, total, maximum);
+        afficherEspaces(LARGEUR + 3);
+        printf("ÂGE\n");
+    } else {
+        // un seul genre : une seule colonne
+        if (afficherH == 1) {
+            printf("  ÂGE | " BLEU "HOMMES" RESET "\n");
+        } else {
+            printf("  ÂGE | " MAGENTA "FEMMES" RESET "\n");
+        }
+        afficherLignesGenre(liste, type, afficherH, afficherF, total, maximum);
+    }
 }
 
 // affiche une ligne par âge avec les 3 types de personnes 
@@ -325,17 +370,20 @@ void afficherLignesType(const ChainonAge* c, const int afficherT[], int genre,
     afficherAge(c->age);
     printf(" | ");
     for (t = 1; t < NB_TYPES; t++) {
-        longueur = (int)((double)nombres[t] * (2 * LARGEUR) / maximum + 0.5);
+        longueur = (int)((double)nombres[t] * LARGEUR_TYPE / maximum + 0.5);
         if (longueur == 0 && nombres[t] > 0) {
             longueur = 1;
         }
         afficherBarre(longueur, couleurs[t]);
         longueurTotale = longueurTotale + longueur;
     }
-    afficherEspaces(2 * LARGEUR + 3 - longueurTotale);
+    // espaces pour que les pourcentages commencent tous à la même colonne
+    afficherEspaces(LARGEUR_TYPE + 3 - longueurTotale);
     for (t = 1; t < NB_TYPES; t++) {
         if (afficherT[t] == 1) {
-            printf("%s%.2f %%" RESET "   ", couleurs[t], pourcent(nombres[t], total));
+            printf("%s", couleurs[t]);
+            afficherPourcent(pourcent(nombres[t], total));
+            printf(RESET "  ");
         }
     }
     printf("\n");
@@ -394,7 +442,19 @@ void afficherRepartitionType(const ChainonAge* liste, int type, int genre) {
         printf(VERT BLOC " piétons" RESET);
     }
     printf("\n  Pourcentages calculés sur le total affiché.\n\n");
-    printf("  ÂGE |\n");
+    // titres des colonnes, au-dessus des pourcentages
+    printf("  ÂGE | ");
+    afficherEspaces(LARGEUR_TYPE + 3);
+    if (afficherT[1] == 1) {
+        printf(CYAN " cond." RESET "  ");
+    }
+    if (afficherT[2] == 1) {
+        printf(JAUNE " pass." RESET "  ");
+    }
+    if (afficherT[3] == 1) {
+        printf(VERT " piét." RESET "  ");
+    }
+    printf("\n");
 
     afficherLignesType(liste, afficherT, genre, total, maximum);
 }
