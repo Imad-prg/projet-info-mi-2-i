@@ -12,7 +12,7 @@ void initialiserStats(StatAnnee stats[]) {
 }
 
 // lecture du fichier pour YEAR_DATA
-// Utilisation d AVL pour compter chaque accident une seule fois
+// Utilisation d'AVL pour compter chaque accident une seule fois
 unsigned long lireDonneesAnnee(const char* nomFichier, StatAnnee stats[]) {
     FILE* fichier;
     Ligne ligne;
