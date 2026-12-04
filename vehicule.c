@@ -1,4 +1,5 @@
 #include "vehicule.h"
+
 // création d'un véhicule
 Vehicule* creerVehicule(int id, int trajet) {
     Vehicule* v = malloc(sizeof(Vehicule));
